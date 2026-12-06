@@ -915,7 +915,7 @@
     },
     {
       "repository": "sleepypod-ios",
-      "commit": "6849658aa7a2644da449862ac22b2eed19ed3e55",
+      "commit": "21ac87d7684c37a94413e0607c30dd70d7a69506",
       "source": "docs/images/watch-bed.png",
       "output": "ios-watch-bed.png",
       "method": "upstream iOS screenshot; SleepypodWatch DEBUG preview launch arguments on Apple Watch Series 11 (46mm) watchOS 26.2 simulator, no paired iPhone",
@@ -926,7 +926,7 @@
     },
     {
       "repository": "sleepypod-ios",
-      "commit": "6849658aa7a2644da449862ac22b2eed19ed3e55",
+      "commit": "21ac87d7684c37a94413e0607c30dd70d7a69506",
       "source": "docs/images/watch-bed-recording.png",
       "output": "ios-watch-bed-recording.png",
       "method": "upstream iOS screenshot; SleepypodWatch DEBUG preview launch arguments on Apple Watch Series 11 (46mm) watchOS 26.2 simulator, no paired iPhone",
@@ -937,7 +937,7 @@
     },
     {
       "repository": "sleepypod-ios",
-      "commit": "6849658aa7a2644da449862ac22b2eed19ed3e55",
+      "commit": "21ac87d7684c37a94413e0607c30dd70d7a69506",
       "source": "docs/images/watch-movement.png",
       "output": "ios-watch-movement.png",
       "method": "upstream iOS screenshot; SleepypodWatch DEBUG preview launch arguments on Apple Watch Series 11 (46mm) watchOS 26.2 simulator, no paired iPhone",
@@ -948,7 +948,7 @@
     },
     {
       "repository": "sleepypod-ios",
-      "commit": "6849658aa7a2644da449862ac22b2eed19ed3e55",
+      "commit": "21ac87d7684c37a94413e0607c30dd70d7a69506",
       "source": "docs/images/watch-recording.png",
       "output": "ios-watch-recording.png",
       "method": "upstream iOS screenshot; SleepypodWatch DEBUG preview launch arguments on Apple Watch Series 11 (46mm) watchOS 26.2 simulator, no paired iPhone",
@@ -959,7 +959,7 @@
     },
     {
       "repository": "sleepypod-ios",
-      "commit": "6849658aa7a2644da449862ac22b2eed19ed3e55",
+      "commit": "21ac87d7684c37a94413e0607c30dd70d7a69506",
       "source": "docs/images/watch-send.png",
       "output": "ios-watch-send.png",
       "method": "upstream iOS screenshot; SleepypodWatch DEBUG preview launch arguments on Apple Watch Series 11 (46mm) watchOS 26.2 simulator, no paired iPhone",
@@ -970,7 +970,7 @@
     },
     {
       "repository": "sleepypod-ios",
-      "commit": "6849658aa7a2644da449862ac22b2eed19ed3e55",
+      "commit": "21ac87d7684c37a94413e0607c30dd70d7a69506",
       "source": "docs/images/watch-alarm.png",
       "output": "ios-watch-alarm.png",
       "method": "upstream iOS screenshot; SleepypodWatch DEBUG preview launch arguments on Apple Watch Series 11 (46mm) watchOS 26.2 simulator, no paired iPhone",

@@ -77,7 +77,7 @@ The iOS development build identified as 1.1.1 adds the following controls. The s
 
 ## Development preview: Health rebuild and Watch charts
 
-These additions are pinned to iOS development revision `6849658`; availability depends on your installed build. The screenshots earlier on this page and the video below show older revisions.
+These additions are pinned to iOS development revision `21ac87d`; availability depends on your installed build. The screenshots earlier on this page and the video below show older revisions.
 
 ### Sync or rebuild Apple Health
 
@@ -87,7 +87,7 @@ These additions are pinned to iOS development revision `6849658`; availability d
 
 ### Read the Watch comparison
 
-From a night in Sleep, open **Compare with Apple Watch**. The newer comparison adds heart-rate, HRV, and breathing charts you can touch to read at a specific time, a stage overlay showing disagreement, and a table of minutes classified as each pair of stages. The Pod’s HRV is its own 5-minute variability index and the Watch’s is SDNN from a few spot readings, so compare how the two lines move, not their level; differences alone do not establish which device is more accurate. When a Watch movement recording overlaps the night, a **Movement** card at the top charts it against the Pod’s movement; see [Watch movement](#watch-movement). **Compare stage models**, next to it on the Night view, and the **Pod model** choice under Settings → On-device analysis are covered in [Personal stage models](/core/personal-stage-models/).
+From a night in Sleep, open **Compare with Apple Watch**. The newer comparison adds heart-rate, HRV, and breathing charts you can touch to read at a specific time, a stage overlay showing disagreement, and a table of minutes classified as each pair of stages. sleepypod and the Watch calculate HRV differently, so compare how they move through the night, not their levels; differences alone do not establish which device is more accurate. The HRV chart sets sleepypod’s index against **Watch SDNN**. On iOS 27 and later the app also reads the Watch’s RMSSD from Health when it has any, and draws it on the same chart as green diamonds labelled **Watch RMSSD**; SDNN and RMSSD are two separate calculations. If you already granted Health access, **More Watch readings** under Settings → Apple Health asks for the new type. With **Send Watch data each morning** on, RMSSD goes to the Pod only when the Pod’s Core version lists it among the readings it accepts. When a Watch movement recording overlaps the night, a **Movement** card at the top charts it against the Pod’s movement; see [Watch movement](#watch-movement). **Compare stage models**, next to it on the Night view, and the **Pod model** choice under Settings → On-device analysis are covered in [Personal stage models](/core/personal-stage-models/).
 
 The Watch’s night no longer has to fit entirely inside the bed’s recorded window. The app selects the Watch session with the largest overlap; if none overlaps, it can select the nearest session within 12 hours. Check both time spans before interpreting the comparison. Stage agreement uses the overlapping classified epochs, and heart-rate pairing requires readings close in time. Missing Watch data remains missing rather than counting as agreement.
 
@@ -101,11 +101,11 @@ The Watch’s night no longer has to fit entirely inside the bed’s recorded wi
   and HRV charts, then return to Sleep. Silent video; no real Health data is shown.
 </Demo>
 
-**Pinned source references:** [Sleep screen](https://github.com/sleepypod/ios/blob/6849658aa7a2644da449862ac22b2eed19ed3e55/Sleepypod/Views/Data/SleepScreen.swift) · [Vitals chart](https://github.com/sleepypod/ios/blob/6849658aa7a2644da449862ac22b2eed19ed3e55/Sleepypod/Views/Data/NightVitalsCard.swift) · [Health sync, rewrite and Send to pod](https://github.com/sleepypod/ios/blob/6849658aa7a2644da449862ac22b2eed19ed3e55/Sleepypod/Services/HealthSyncService.swift) · [Health settings and confirmation](https://github.com/sleepypod/ios/blob/6849658aa7a2644da449862ac22b2eed19ed3e55/Sleepypod/Views/Settings/HealthAccessView.swift) · [Watch matching and scoring](https://github.com/sleepypod/ios/blob/6849658aa7a2644da449862ac22b2eed19ed3e55/Sleepypod/Services/WatchComparison.swift) · [Comparison charts](https://github.com/sleepypod/ios/blob/6849658aa7a2644da449862ac22b2eed19ed3e55/Sleepypod/Views/Data/WatchComparisonView.swift)
+**Pinned source references:** [Sleep screen](https://github.com/sleepypod/ios/blob/21ac87d7684c37a94413e0607c30dd70d7a69506/Sleepypod/Views/Data/SleepScreen.swift) · [Vitals chart](https://github.com/sleepypod/ios/blob/21ac87d7684c37a94413e0607c30dd70d7a69506/Sleepypod/Views/Data/NightVitalsCard.swift) · [Health sync, rewrite and Send to pod](https://github.com/sleepypod/ios/blob/21ac87d7684c37a94413e0607c30dd70d7a69506/Sleepypod/Services/HealthSyncService.swift) · [Health settings and confirmation](https://github.com/sleepypod/ios/blob/21ac87d7684c37a94413e0607c30dd70d7a69506/Sleepypod/Views/Settings/HealthAccessView.swift) · [Watch matching and scoring](https://github.com/sleepypod/ios/blob/21ac87d7684c37a94413e0607c30dd70d7a69506/Sleepypod/Services/WatchComparison.swift) · [Comparison charts](https://github.com/sleepypod/ios/blob/21ac87d7684c37a94413e0607c30dd70d7a69506/Sleepypod/Views/Data/WatchComparisonView.swift)
 
 ## Experimental overnight recordings
 
-These features are pinned to iOS development revision `6849658`; availability
+These features are pinned to iOS development revision `21ac87d`; availability
 depends on your installed build. Both open from the bottom of **Sleep → Night**;
 builds before that revision list them under Settings. Existing screenshots show
 earlier revisions.
@@ -144,7 +144,7 @@ movement label, not a sleep-stage input. **Experimental:** nightly background
 recording, its battery use, and delivery have not been verified on a real Watch
 overnight.
 
-**Pinned sources:** [Recording and file format](https://github.com/sleepypod/ios/blob/6849658aa7a2644da449862ac22b2eed19ed3e55/docs/watch-motion-format.md) · [Nightly schedule](https://github.com/sleepypod/ios/blob/6849658aa7a2644da449862ac22b2eed19ed3e55/Shared/WatchMotion/NightlyCapture.swift) · [Summary bins](https://github.com/sleepypod/ios/blob/6849658aa7a2644da449862ac22b2eed19ed3e55/Shared/WatchMotion/WatchMotionFile.swift) · [Recordings list](https://github.com/sleepypod/ios/blob/6849658aa7a2644da449862ac22b2eed19ed3e55/Sleepypod/Views/Settings/WatchMotionView.swift) · [Mirrored chart](https://github.com/sleepypod/ios/blob/6849658aa7a2644da449862ac22b2eed19ed3e55/Sleepypod/Views/Settings/WatchMotionNightView.swift) · [Sleep movement card](https://github.com/sleepypod/ios/blob/6849658aa7a2644da449862ac22b2eed19ed3e55/Sleepypod/Views/Data/PodMovementCardView.swift)
+**Pinned sources:** [Recording and file format](https://github.com/sleepypod/ios/blob/21ac87d7684c37a94413e0607c30dd70d7a69506/docs/watch-motion-format.md) · [Nightly schedule](https://github.com/sleepypod/ios/blob/21ac87d7684c37a94413e0607c30dd70d7a69506/Shared/WatchMotion/NightlyCapture.swift) · [Summary bins](https://github.com/sleepypod/ios/blob/21ac87d7684c37a94413e0607c30dd70d7a69506/Shared/WatchMotion/WatchMotionFile.swift) · [Recordings list](https://github.com/sleepypod/ios/blob/21ac87d7684c37a94413e0607c30dd70d7a69506/Sleepypod/Views/Settings/WatchMotionView.swift) · [Mirrored chart](https://github.com/sleepypod/ios/blob/21ac87d7684c37a94413e0607c30dd70d7a69506/Sleepypod/Views/Settings/WatchMotionNightView.swift) · [Sleep movement card](https://github.com/sleepypod/ios/blob/21ac87d7684c37a94413e0607c30dd70d7a69506/Sleepypod/Views/Data/PodMovementCardView.swift)
 
 ### Snore detection (Beta)
 
@@ -170,4 +170,4 @@ classifier score, not a calibrated probability, and audio alone cannot identify
 which sleeper snored. **Experimental:** real-bedroom detection quality, overnight
 background behavior, and battery use have not been measured. Snoring is not a diagnosis.
 
-**Pinned sources:** [Session format and limitations](https://github.com/sleepypod/ios/blob/6849658aa7a2644da449862ac22b2eed19ed3e55/docs/snore-capture.md) · [In-memory audio processing](https://github.com/sleepypod/ios/blob/6849658aa7a2644da449862ac22b2eed19ed3e55/Sleepypod/Services/Snore/SnoreAudioCapture.swift) · [Storage, backup exclusion and live count](https://github.com/sleepypod/ios/blob/6849658aa7a2644da449862ac22b2eed19ed3e55/Sleepypod/Services/Snore/SnoreCaptureService.swift) · [Controls and manual sharing](https://github.com/sleepypod/ios/blob/6849658aa7a2644da449862ac22b2eed19ed3e55/Sleepypod/Views/Settings/SnoreCaptureView.swift)
+**Pinned sources:** [Session format and limitations](https://github.com/sleepypod/ios/blob/21ac87d7684c37a94413e0607c30dd70d7a69506/docs/snore-capture.md) · [In-memory audio processing](https://github.com/sleepypod/ios/blob/21ac87d7684c37a94413e0607c30dd70d7a69506/Sleepypod/Services/Snore/SnoreAudioCapture.swift) · [Storage, backup exclusion and live count](https://github.com/sleepypod/ios/blob/21ac87d7684c37a94413e0607c30dd70d7a69506/Sleepypod/Services/Snore/SnoreCaptureService.swift) · [Controls and manual sharing](https://github.com/sleepypod/ios/blob/21ac87d7684c37a94413e0607c30dd70d7a69506/Sleepypod/Views/Settings/SnoreCaptureView.swift)
