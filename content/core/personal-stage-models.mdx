@@ -106,7 +106,7 @@ have a 256 KB limit; full forests go through the REST upload. Training with
 
 ## On the iPhone
 
-The app fetches the Pod's model on every load of a night and evaluates the same document the same way the Pod does.
+The app fetches the Pod's model on every load of a night and evaluates the same document the same way the Pod does. From iOS development revision `6849658`, that includes models trained on Core's `podContext` contract: the pod-native inputs plus 23 context, movement-bout and arousal inputs, which the phone computes the same way Core does. Earlier builds reject such a model as an unknown feature contract and show the rules, while the Pod stages the same nights with the model.
 
 - **Sleep → Night → Compare stage models** shows a **Pod model** lane beside the rules, the bundled challenger, and the Watch, with its score and the leave-one-night-out κ it was trained with.
 - **Settings → On-device analysis → Sleep stages from** offers **Pod model** for the stages the app shows and syncs to Health.
@@ -125,6 +125,6 @@ sleepypod is not a medical device. Stage estimates, from the rules or from a per
 
 ---
 
-**Source reference:** [Training script](https://github.com/sleepypod/core/blob/14a7cda7/scripts/train-personal-models.py) · [Model routes](https://github.com/sleepypod/core/blob/09e10015ea75dab14456bf0dd58cea120d73b2ff/src/server/routers/sleepStages.ts) · [Pod evaluator](https://github.com/sleepypod/core/blob/14a7cda7/src/lib/personal-stage-model.ts) · [Calibration research](https://github.com/sleepypod/core/blob/14a7cda7/docs/research/sleep-stage-calibration/README.md) · [iOS design](https://github.com/sleepypod/ios/blob/3fe45f1a/docs/design/on-device-stage-training.md) · [Portable model on iOS](https://github.com/sleepypod/ios/blob/3fe45f1a/Sleepypod/Services/PortableStageModel.swift) · [Stage models screen](https://github.com/sleepypod/ios/blob/3fe45f1a/Sleepypod/Views/Data/StageComparisonView.swift)
+**Source reference:** [Training script](https://github.com/sleepypod/core/blob/14a7cda7/scripts/train-personal-models.py) · [Model routes](https://github.com/sleepypod/core/blob/09e10015ea75dab14456bf0dd58cea120d73b2ff/src/server/routers/sleepStages.ts) · [Pod evaluator](https://github.com/sleepypod/core/blob/14a7cda7/src/lib/personal-stage-model.ts) · [Calibration research](https://github.com/sleepypod/core/blob/14a7cda7/docs/research/sleep-stage-calibration/README.md) · [iOS design](https://github.com/sleepypod/ios/blob/3fe45f1a/docs/design/on-device-stage-training.md) · [Portable model on iOS](https://github.com/sleepypod/ios/blob/3fe45f1a/Sleepypod/Services/PortableStageModel.swift) · [Stage models screen](https://github.com/sleepypod/ios/blob/3fe45f1a/Sleepypod/Views/Data/StageComparisonView.swift) · [Stage features on iOS](https://github.com/sleepypod/ios/blob/6849658aa7a2644da449862ac22b2eed19ed3e55/Sleepypod/Services/StageFeatures.swift)
 
 **Activation source:** [Selected-model default](https://github.com/sleepypod/core/blob/09e10015ea75dab14456bf0dd58cea120d73b2ff/src/db/schema.ts#L127-L135)

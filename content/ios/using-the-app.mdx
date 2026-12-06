@@ -14,7 +14,14 @@ Choose a side and day, adjust the temperature curve by phase, and set bedtime, a
 
 ## Sleep
 
-The Sleep tab shows one night, a week or a month. A night has the sleep summary, a stage timeline (awake, REM, light, deep) and the night's heart rate, HRV and breathing rate; tap a vital for its full chart. Stages are estimated on the iPhone from the Pod's vitals, so gaps in source data affect what can be shown.
+The Sleep tab shows one night, a week or a month. A night has the sleep summary, a stage timeline (awake, REM, light, deep) and the night's average heart rate, HRV and breathing rate; tap a vital for its full chart. Stages are estimated on the iPhone from the Pod's vitals, so gaps in source data affect what can be shown.
+
+Newer builds add two cards under the averages, and show every card with pulsing placeholders while a night loads:
+
+- **Vitals:** heart rate, HRV and breathing through the night as three rows on one time axis. Each row has a band for the middle half of the night's readings, the raw readings drawn faint, and a smoothed line over them. Lines break where more than 10 minutes pass without a reading. Drag across any row to read all three at that time.
+- **Movement:** the Pod's movement for each minute in bed. When an Apple Watch recording covers the night, the card compares the two instead; see [Watch movement](#watch-movement).
+
+Below the cards, the Night view lists **Compare with Apple Watch**, **Compare stage models**, **Watch movement** and **Snore detection**. The first two need Apple Health read access and appear only for this iPhone's side of the bed.
 
 <div className="media-grid">
   <PhoneFrame
@@ -31,7 +38,9 @@ The Sleep tab shows one night, a week or a month. A night has the sleep summary,
 
 ### Apple Health and Apple Watch
 
-Settings → Apple Health turns on a morning sync: last night's stages, heart rate, HRV and respiratory rate are written to Health for this iPhone's side of the bed, and the night view shows when it was saved. With read access to Sleep, Heart Rate, HRV and Respiratory Rate, any night gains a **Compare with Apple Watch** page: the Pod's stages above the Watch's, the percentage of minutes that agree, where they disagree, heart rate as two lines with the average error, and HRV and breathing as night averages. The Week view tracks agreement per night. Only the side whose sleeper wears the Watch is compared.
+Settings → Apple Health turns on a morning sync: last night's stages, heart rate, HRV and respiratory rate are written to Health for this iPhone's side of the bed, and the night view shows when it was saved. Choose what to write and read, then tap **Continue**; iOS shows its Health permission sheet next. If you declined before, the screen shows **Open Settings** instead, because iOS shows that sheet only once. With read access to Sleep, Heart Rate, HRV and Respiratory Rate, any night gains a **Compare with Apple Watch** page: the Pod's stages above the Watch's, the percentage of minutes that agree, where they disagree, heart rate as two lines with the average error, and HRV and breathing as night averages. The Week view tracks agreement per night. Only the side whose sleeper wears the Watch is compared.
+
+**Send Watch data each morning**, on the same screen, is off by default. When it is on, the morning sync also sends what the Watch itself recorded (sleep stages, heart rate, HRV and breathing) to your own Pod for this iPhone's side, so Core can score its sleep tracking against the Watch. Each reading is sent with the device that recorded it. **More Watch readings** asks Health for optional ones such as blood oxygen, resting heart rate and wrist temperature; they are sent only when your Pod's Core version accepts them, and one that is missing or refused does not stop the rest. Nothing goes anywhere but your Pod. This needs Core; a Free Sleep backend does not store Watch readings.
 
 ## Sensors and status
 
@@ -68,17 +77,17 @@ The iOS development build identified as 1.1.1 adds the following controls. The s
 
 ## Development preview: Health rebuild and Watch charts
 
-These additions are pinned to iOS development revision `ce1d455`, compared with `main` at `bb81c0a` on October 14, 2026. They are not yet on `main`; availability depends on your installed build. The screenshots earlier on this page show an older revision.
+These additions are pinned to iOS development revision `6849658`; availability depends on your installed build. The screenshots earlier on this page and the video below show older revisions.
 
 ### Sync or rebuild Apple Health
 
 **Settings → Apple Health → Sync last 7 nights now** retries recent nights for this iPhone’s selected side. The sync uses full nights and rewrites a night when its analysis changes, including changed stage rules. Check the side and any reported failures in the sync status.
 
-**Rebuild last 90 nights** is a broader action. After confirmation, it rewrites the last 90 nights from the Pod using the current analysis, then deletes other data that sleepypod previously wrote to Health, including older nights. Apple Watch and other apps’ data are not touched. Keep the app open until it finishes. If rewriting fails, cleanup of older data is skipped; fix the reported error and retry. Demo mode never writes to Health.
+**Rewrite nights** is a broader action. Pick a start date in **Rewrite nights since** (90 days back by default). After confirmation, it rewrites every night since that date from the Pod using the current analysis, then deletes anything else sleepypod wrote to Health in that period. Earlier nights, Apple Watch and other apps’ data are not touched. Keep the app open until it finishes. If rewriting fails, cleanup of older data is skipped; fix the reported error and retry. Demo mode never writes to Health.
 
 ### Read the Watch comparison
 
-From a night in Sleep, open **Compare with Apple Watch**. The newer comparison adds heart-rate, HRV, and breathing charts you can touch to read at a specific time, a stage overlay showing disagreement, and a table of minutes classified as each pair of stages. HRV values can represent different metrics between the Pod and Watch; differences alone do not establish which device is more accurate. A later development revision adds **Compare stage models** and a **Pod model** choice under Settings; see [Personal stage models](/core/personal-stage-models/).
+From a night in Sleep, open **Compare with Apple Watch**. The newer comparison adds heart-rate, HRV, and breathing charts you can touch to read at a specific time, a stage overlay showing disagreement, and a table of minutes classified as each pair of stages. The Pod’s HRV is its own 5-minute variability index and the Watch’s is SDNN from a few spot readings, so compare how the two lines move, not their level; differences alone do not establish which device is more accurate. When a Watch movement recording overlaps the night, a **Movement** card at the top charts it against the Pod’s movement; see [Watch movement](#watch-movement). **Compare stage models**, next to it on the Night view, and the **Pod model** choice under Settings → On-device analysis are covered in [Personal stage models](/core/personal-stage-models/).
 
 The Watch’s night no longer has to fit entirely inside the bed’s recorded window. The app selects the Watch session with the largest overlap; if none overlaps, it can select the nearest session within 12 hours. Check both time spans before interpreting the comparison. Stage agreement uses the overlapping classified epochs, and heart-rate pairing requires readings close in time. Missing Watch data remains missing rather than counting as agreement.
 
@@ -92,34 +101,61 @@ The Watch’s night no longer has to fit entirely inside the bed’s recorded wi
   and HRV charts, then return to Sleep. Silent video; no real Health data is shown.
 </Demo>
 
-**Pinned source references:** [Health sync and rebuild](https://github.com/sleepypod/ios/blob/ce1d455cb69b00413f8d84630052c1878d9a5f5b/Sleepypod/Services/HealthSyncService.swift) · [Health settings and confirmation](https://github.com/sleepypod/ios/blob/ce1d455cb69b00413f8d84630052c1878d9a5f5b/Sleepypod/Views/Settings/HealthAccessView.swift) · [Watch matching and scoring](https://github.com/sleepypod/ios/blob/ce1d455cb69b00413f8d84630052c1878d9a5f5b/Sleepypod/Services/WatchComparison.swift) · [Comparison charts](https://github.com/sleepypod/ios/blob/ce1d455cb69b00413f8d84630052c1878d9a5f5b/Sleepypod/Views/Data/WatchComparisonView.swift)
+**Pinned source references:** [Sleep screen](https://github.com/sleepypod/ios/blob/6849658aa7a2644da449862ac22b2eed19ed3e55/Sleepypod/Views/Data/SleepScreen.swift) · [Vitals chart](https://github.com/sleepypod/ios/blob/6849658aa7a2644da449862ac22b2eed19ed3e55/Sleepypod/Views/Data/NightVitalsCard.swift) · [Health sync, rewrite and Send to pod](https://github.com/sleepypod/ios/blob/6849658aa7a2644da449862ac22b2eed19ed3e55/Sleepypod/Services/HealthSyncService.swift) · [Health settings and confirmation](https://github.com/sleepypod/ios/blob/6849658aa7a2644da449862ac22b2eed19ed3e55/Sleepypod/Views/Settings/HealthAccessView.swift) · [Watch matching and scoring](https://github.com/sleepypod/ios/blob/6849658aa7a2644da449862ac22b2eed19ed3e55/Sleepypod/Services/WatchComparison.swift) · [Comparison charts](https://github.com/sleepypod/ios/blob/6849658aa7a2644da449862ac22b2eed19ed3e55/Sleepypod/Views/Data/WatchComparisonView.swift)
 
 ## Experimental overnight recordings
 
-These features are pinned to iOS development revision `7a9696b`; availability
-depends on your installed build. Existing screenshots show earlier revisions.
+These features are pinned to iOS development revision `6849658`; availability
+depends on your installed build. Both open from the bottom of **Sleep → Night**;
+builds before that revision list them under Settings. Existing screenshots show
+earlier revisions.
 
 ### Watch movement
 
-On the Watch, open sleepypod, choose 1–12 hours, and tap **Record tonight**.
-Grant Motion & Fitness access when asked. The app uses `CMSensorRecorder` to
-request overnight wrist acceleration at 50 Hz. In the morning, tap **Send to iPhone**;
-WatchConnectivity queues the transfer to **Settings → Watch movement**, where you
-can share the file to a computer. Nothing is uploaded automatically.
+The [Apple Watch app](/ios/watch/) records wrist acceleration at 50 Hz with
+`CMSensorRecorder`, every night by default, and sends a summary to the iPhone in the
+morning. **Sleep → Night → Watch movement** lists the recordings:
+
+- **Record every night** turns nightly recording on the Watch on or off. Its subtitle
+  shows the usual night the Watch records around, and whether that came from Watch
+  sleep in Health.
+- Each recording goes to your own Pod when it arrives, for this iPhone's side, and
+  nowhere else. **Send new to pod** sends the ones the Pod does not have yet;
+  **Send all again** is for a Pod that was reset or replaced. Sending again never
+  duplicates anything. A Pod whose Core version predates Watch movement says so; update
+  it, then send again.
+- **Export all** combines every recording into one file to share to a computer for the
+  [training workspace](/developers/training/).
+- The list shows 7 recordings; **Show older** adds 7 more. A row shows the length, the
+  number of bins, whether the night was nightly or started by hand with the Watch's
+  battery level, and **On pod** once the Pod has stored it.
+
+Open a recording to compare it with the Pod's movement for this iPhone's side. Watch
+movement is drawn above a centre line and the Pod's below it, in the same 5-minute
+bars, each scaled to its own night. Bars that meet at the line are movements both
+sensors caught. **Correlation** is computed per minute, where 1 is perfect agreement.
+The same chart appears on the Sleep screen's **Movement** card, with `r` in its header,
+when a recording covers the night, and on **Compare with Apple Watch**. Without a
+recording, the Movement card shows the Pod's per-minute bars alone.
 
 The summary uses **two-second bins**, not one-second bins. Missing bins mean no data,
 not stillness; raw readings are optional and off by default. Watch movement is a
-movement label, not a sleep-stage input. **Experimental:** real-device overnight
-background recording, battery use, and delivery remain unverified.
+movement label, not a sleep-stage input. **Experimental:** nightly background
+recording, its battery use, and delivery have not been verified on a real Watch
+overnight.
 
-**Pinned sources:** [Recording and file format](https://github.com/sleepypod/ios/blob/7a9696b9945945bae24409ff26768b47a0ecc24a/docs/watch-motion-format.md) · [Recorder](https://github.com/sleepypod/ios/blob/7a9696b9945945bae24409ff26768b47a0ecc24a/SleepypodWatch/MotionRecorder.swift) · [Summary bins](https://github.com/sleepypod/ios/blob/7a9696b9945945bae24409ff26768b47a0ecc24a/Shared/WatchMotion/WatchMotionFile.swift)
+**Pinned sources:** [Recording and file format](https://github.com/sleepypod/ios/blob/6849658aa7a2644da449862ac22b2eed19ed3e55/docs/watch-motion-format.md) · [Nightly schedule](https://github.com/sleepypod/ios/blob/6849658aa7a2644da449862ac22b2eed19ed3e55/Shared/WatchMotion/NightlyCapture.swift) · [Summary bins](https://github.com/sleepypod/ios/blob/6849658aa7a2644da449862ac22b2eed19ed3e55/Shared/WatchMotion/WatchMotionFile.swift) · [Recordings list](https://github.com/sleepypod/ios/blob/6849658aa7a2644da449862ac22b2eed19ed3e55/Sleepypod/Views/Settings/WatchMotionView.swift) · [Mirrored chart](https://github.com/sleepypod/ios/blob/6849658aa7a2644da449862ac22b2eed19ed3e55/Sleepypod/Views/Settings/WatchMotionNightView.swift) · [Sleep movement card](https://github.com/sleepypod/ios/blob/6849658aa7a2644da449862ac22b2eed19ed3e55/Sleepypod/Views/Data/PodMovementCardView.swift)
 
 ### Snore detection (Beta)
 
-Open **Settings → Health → Snore detection** and choose **Start listening**.
+Open **Sleep → Night → Snore detection** and choose **Start listening**.
 This is opt-in and requires microphone access. Put the iPhone on the nightstand,
 plugged in, with sleepypod open. Knock three times on the bed frame after starting
-and before stopping to provide timing markers for alignment with the pod.
+and before stopping to provide timing markers for alignment with the pod. The row on
+the Night view reads **Listening** while a session runs.
+
+**Snores detected** counts while you listen and includes a snore still in progress,
+so steady snoring shows up as it happens.
 
 Apple's built-in sound classifier runs on the iPhone. Audio buffers are processed
 only in memory: raw audio, transcripts, and embeddings are never saved or sent.
@@ -134,4 +170,4 @@ classifier score, not a calibrated probability, and audio alone cannot identify
 which sleeper snored. **Experimental:** real-bedroom detection quality, overnight
 background behavior, and battery use have not been measured. Snoring is not a diagnosis.
 
-**Pinned sources:** [Session format and limitations](https://github.com/sleepypod/ios/blob/7a9696b9945945bae24409ff26768b47a0ecc24a/docs/snore-capture.md) · [In-memory audio processing](https://github.com/sleepypod/ios/blob/7a9696b9945945bae24409ff26768b47a0ecc24a/Sleepypod/Services/Snore/SnoreAudioCapture.swift) · [Storage and backup exclusion](https://github.com/sleepypod/ios/blob/7a9696b9945945bae24409ff26768b47a0ecc24a/Sleepypod/Services/Snore/SnoreCaptureService.swift) · [Controls and manual sharing](https://github.com/sleepypod/ios/blob/7a9696b9945945bae24409ff26768b47a0ecc24a/Sleepypod/Views/Settings/SnoreCaptureView.swift)
+**Pinned sources:** [Session format and limitations](https://github.com/sleepypod/ios/blob/6849658aa7a2644da449862ac22b2eed19ed3e55/docs/snore-capture.md) · [In-memory audio processing](https://github.com/sleepypod/ios/blob/6849658aa7a2644da449862ac22b2eed19ed3e55/Sleepypod/Services/Snore/SnoreAudioCapture.swift) · [Storage, backup exclusion and live count](https://github.com/sleepypod/ios/blob/6849658aa7a2644da449862ac22b2eed19ed3e55/Sleepypod/Services/Snore/SnoreCaptureService.swift) · [Controls and manual sharing](https://github.com/sleepypod/ios/blob/6849658aa7a2644da449862ac22b2eed19ed3e55/Sleepypod/Views/Settings/SnoreCaptureView.swift)
