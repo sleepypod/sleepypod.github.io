@@ -2,7 +2,7 @@
 // demo build. No physical Pod is contacted. PROMOTE=1 publishes reviewed stills.
 import { chromium } from '@playwright/test'
 import { createHash } from 'node:crypto'
-import { copyFile, mkdir, readFile, writeFile } from 'node:fs/promises'
+import { copyFile, mkdir, readFile, rm, writeFile } from 'node:fs/promises'
 import sharp from 'sharp'
 
 const dir = '.capture/temperature-controls/'
@@ -36,6 +36,8 @@ if (process.env.PROMOTE) {
 const origin = new URL(process.env.CORE_CAPTURE_URL || 'http://127.0.0.1:3212')
 if (!['localhost', '127.0.0.1', '[::1]'].includes(origin.hostname)) throw Error('Loopback only')
 await mkdir(dir, { recursive: true })
+// Only a complete run may be promoted, so drop the last run's record first.
+await rm(dir + 'capture.json', { force: true })
 const browser = await chromium.launch({ args: ['--enable-unsafe-swiftshader'] })
 const captures = []
 const errors = []
