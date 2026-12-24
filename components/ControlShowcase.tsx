@@ -100,7 +100,7 @@ export function ControlShowcase({ compact = false }: { compact?: boolean }) {
             <div className="control-showcase-stage">
               <img
                 src={`/media/core-control-${item.id}.png`}
-                alt={`sleepypod ${item.label} temperature control, left side set to 78°F`}
+                alt={`sleepypod ${item.label} temperature control, left side set to 68°F`}
                 width={410}
                 height={item.id === 'stepper' ? 447 : 509}
                 loading="lazy"

@@ -225,7 +225,7 @@ for (const route of ['/', '/core/temperature/']) {
       const image = panel.getByRole('img')
       await expect(image).toHaveAttribute('src', `/media/core-control-${style}.png`)
       await expect(image).toHaveJSProperty('naturalWidth', 820)
-      await expect(image).toHaveAttribute('alt', /78°F/)
+      await expect(image).toHaveAttribute('alt', /68°F/)
     }
     await dial.focus()
     await page.keyboard.press('ArrowRight')

@@ -177,3 +177,12 @@ the video is trimmed and encoded as silent H.264 at 25 fps.
 `capture/sleep-stages.json` records capture timing and source; `manifest.json`
 records dimensions, duration, bytes, and SHA-256 hashes. Run `pnpm check` before
 publishing.
+
+## Temperature controls
+
+`core-temperature.png`, `core-appearance.png`, and the three `core-control-*.png` cards
+come from the same Core demo build and loopback server as the interface tour (port
+3212), at `956cc00163d4bc19283ecea613ccb41c4bfaafa2`. Run
+`CORE_SOURCE_COMMIT=<full-core-commit> node scripts/capture-temperature-controls.mjs`,
+review `.capture/temperature-controls/`, then repeat it with `PROMOTE=1` to copy the
+stills and update their `manifest.json` entries.
