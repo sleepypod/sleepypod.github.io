@@ -53,6 +53,12 @@ export default function Home() {
               <a className="button secondary" href="https://sleepypod.vercel.app">
                 Try the live demo <LinkArrow direction="external" />
               </a>
+              <a
+                className="button secondary"
+                href="https://apps.apple.com/us/app/sleepypod-local-pod-control/id6760955016"
+              >
+                Download on the App Store <LinkArrow direction="external" />
+              </a>
             </div>
             <p className="hero-note">Open source · Pod 3, 4 & 5 · Built for your local network</p>
           </div>
