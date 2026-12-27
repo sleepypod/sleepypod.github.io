@@ -259,8 +259,18 @@ figure figcaption {
   line-height: 1.7;
   color: #a1a1a8;
 }
+.app-store-badge {
+  display: block;
+  width: fit-content;
+}
+.app-store-badge img {
+  display: block;
+  height: 48px;
+  width: auto;
+}
 .actions {
   display: flex;
+  align-items: center;
   gap: 12px;
   margin-top: 34px;
   flex-wrap: wrap;
@@ -391,11 +401,13 @@ figure figcaption {
 }
 .product-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 18px;
   margin-top: 40px;
 }
 .product-card {
+  display: flex;
+  flex-direction: column;
   border: 1px solid #ffffff1a;
   background: #0f0f11;
   padding: 28px;
@@ -441,6 +453,7 @@ figure figcaption {
   margin: 16px 0 24px;
 }
 .card-link {
+  margin-top: auto;
   font-size: 12px;
   color: #d4e4df;
 }

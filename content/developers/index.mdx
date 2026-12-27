@@ -4,13 +4,14 @@ title: 'Build on sleepypod'
 
 # Build on sleepypod
 
-sleepypod is three cooperating projects. The public site is a separate static Nextra application.
+The sleepypod projects share a local network. The public site is a separate static Nextra application.
 
 | Repository                                                                        | Role                                              | Main tools                                |
 | --------------------------------------------------------------------------------- | ------------------------------------------------- | ----------------------------------------- |
 | [sleepypod/core](https://github.com/sleepypod/core)                               | Pod server, hardware, web UI, scheduling, sensors | TypeScript, Next.js, tRPC, SQLite, Python |
 | [sleepypod/ios](https://github.com/sleepypod/ios)                                 | Native companion                                  | Swift, SwiftUI, XcodeGen                  |
 | [sleepypod/m5-rotary-dial](https://github.com/sleepypod/m5-rotary-dial)           | Bedside control firmware                          | C++, ESP32-S3, PlatformIO                 |
+| [sleepypod/training](https://github.com/sleepypod/training)                       | [Local model training](/developers/training/)     | Python, scikit-learn, Node.js             |
 | [sleepypod/sleepypod.github.io](https://github.com/sleepypod/sleepypod.github.io) | This product and documentation site               | Nextra, Next.js static export, Pagefind   |
 
 Read each repository's instructions before changing it. Core's architecture and invariants are summarized in its `AGENTS.md`; the wiki index points to deeper topic documentation.
