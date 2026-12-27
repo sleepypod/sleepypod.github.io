@@ -1,3 +1,4 @@
+import { AppStoreBadge } from '../components/AppStoreBadge'
 import { HomeStories } from '../components/HomeStories'
 import { BrandLogo } from '../components/BrandLogo'
 import { DiscordIcon, GitHubIcon } from 'nextra/icons'
@@ -53,12 +54,7 @@ export default function Home() {
               <a className="button secondary" href="https://sleepypod.vercel.app">
                 Try the live demo <LinkArrow direction="external" />
               </a>
-              <a
-                className="button secondary"
-                href="https://apps.apple.com/us/app/sleepypod-local-pod-control/id6760955016"
-              >
-                Download on the App Store <LinkArrow direction="external" />
-              </a>
+              <AppStoreBadge />
             </div>
             <p className="hero-note">Open source · Pod 3, 4 & 5 · Built for your local network</p>
           </div>
@@ -142,9 +138,12 @@ export default function Home() {
         </div>
         <section id="ecosystem" className="ecosystem">
           <div className="section-heading">
-            <p className="eyebrow">THREE WAYS TO FEEL AT HOME</p>
+            <p className="eyebrow">THE OPEN SOURCE PROJECTS</p>
             <h2>One bed. A connected ecosystem.</h2>
-            <p>Core does the work. Choose a client—or build your own.</p>
+            <p>
+              Run Core on your Pod, control it from your phone or bedside, and train sleep models on
+              your computer.
+            </p>
           </div>
           <div className="product-grid">
             <Link className="product-card core-card" href="/core/">
@@ -205,6 +204,26 @@ export default function Home() {
                 controller at your bedside.
               </p>
               <span className="card-link">Explore the Dial</span>
+            </Link>
+            <Link className="product-card training-card" href="/developers/training/">
+              <span className="card-number">04 — ON YOUR COMPUTER</span>
+              <div className="product-capture">
+                <img
+                  src="/media/training-nights.jpg"
+                  alt="Training dashboard comparing sleep stages from the Pod, two models, and Apple Watch using sample data"
+                  width="1425"
+                  height="990"
+                  loading="lazy"
+                />
+              </div>
+              <h3>
+                sleepypod Training <LinkArrow />
+              </h3>
+              <p>
+                Train sleep-stage models locally and compare their predictions with your Pod and
+                Apple Watch, night by night.
+              </p>
+              <span className="card-link">Explore Training</span>
             </Link>
           </div>
           <div className="build-invitation">
