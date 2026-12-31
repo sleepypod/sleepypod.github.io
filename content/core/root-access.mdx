@@ -12,17 +12,19 @@ This procedure builds on [free-sleep's installation guide](https://github.com/th
 
 ## 1. Identify your hardware
 
-| Hardware                     | Start here                                                                                                                                                                                                                                                      |
-| ---------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Pod 3 **with an SD card**    | Use the separate [SD-card root-access procedure](https://blopker.com/writing/04-zerosleep-1/). Back up the card before modifying it. The UART boot commands below are not an SD-card guide.                                                                     |
-| Pod 3 **without an SD card** | Follow the serial procedure below, using the [Pod 3 opening photos](https://github.com/throwaway31265/free-sleep/tree/e615820a347db068fedc3d8cf6e684884fb96c8a/docs/pod_3_teardown).                                                                            |
-| Pod 4                        | Follow the serial procedure with the Pod 4 opening notes below.                                                                                                                                                                                                 |
-| Pod 5                        | Follow the serial procedure below. **Do not set the Pod up in the Eight Sleep app first**, despite older advice to do so: the app's update patches the bootloader. Newer Pod 5 hubs then need the [55°F hub firmware fix](/troubleshooting/pod-5-temperature/). |
-| Pod 1 or 2                   | Not covered by this guide.                                                                                                                                                                                                                                      |
+| Hardware                     | Start here                                                                                                                                                                                                                                                                 |
+| ---------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Pod 3 **with an SD card**    | Use the separate [SD-card root-access procedure](https://blopker.com/writing/04-zerosleep-1/). Back up the card before modifying it. The UART boot commands below are not an SD-card guide.                                                                                |
+| Pod 3 **without an SD card** | Follow the serial procedure below, using the [Pod 3 opening photos](https://github.com/throwaway31265/free-sleep/tree/e615820a347db068fedc3d8cf6e684884fb96c8a/docs/pod_3_teardown).                                                                                       |
+| Pod 4                        | Follow the serial procedure with the Pod 4 opening notes below.                                                                                                                                                                                                            |
+| Pod 5                        | Follow the serial procedure below. **Do not set the Pod up in the Eight Sleep app first**, despite older advice to do so: an app update can lock the boot prompt (see below). Newer Pod 5 hubs then need the [55°F hub firmware fix](/troubleshooting/pod-5-temperature/). |
+| Pod 1 or 2                   | Not covered by this guide.                                                                                                                                                                                                                                                 |
 
 <Callout type="warning">
 
-**Keep the Pod off the Eight Sleep app until it is rooted.** Eight Sleep's current firmware updates patch the bootloader, so this serial procedure no longer works on a Pod that has been set up in the app and updated. Root the Pod on the firmware it has now, and join Wi-Fi from the root shell in [step 8](#8-join-wi-fi-and-install-sleepypod). A factory reset is not known to undo the bootloader patch on a Pod that has already updated.
+**Keep the Pod off the Eight Sleep app until it is rooted.** On some Pods, an Eight Sleep update has written `bootdelay=-2` into the U-Boot environment. The bootloader itself is unchanged, but with that value it never shows **Hit any key to stop autoboot**, so this serial procedure can't start. Not every updated Pod is affected: some Pods that stayed online and took updates for a year still show the prompt, and no firmware version is known to cause it. The value survives reboots and factory resets. The only way to tell is to watch the boot in [step 5](#5-open-the-terminal-on-your-computer). Root the Pod on the firmware it has now, and join Wi-Fi from the root shell in [step 8](#8-join-wi-fi-and-install-sleepypod).
+
+Once a Pod is rooted, `fw_printenv bootdelay` should print `bootdelay=2`. If it prints `-2`, run `fw_setenv bootdelay 2` so the serial console stays usable for recovery.
 
 </Callout>
 
@@ -174,6 +176,12 @@ minicom -b 921600 -o -D /dev/cu.usbserial-B0010NHK
 On Linux, substitute your device, such as `/dev/ttyUSB0`. Press **Ctrl-A**, then **O** to open minicom's configuration menu and choose **Serial port setup**. Use **921600 baud, 8 data bits, no parity, 1 stop bit (8N1)** and disable both hardware and software flow control. The three-wire connection has no RTS/CTS handshake.
 
 Now connect the Pod's normal power supply. Watch the boot messages and press a key when you see **Hit any key to stop autoboot**. A U-Boot prompt means the bootloader accepted the interruption. The following commands go into that prompt, **not your computer's shell**.
+
+<Callout type="warning">
+
+**If the prompt never appears, stop.** A locked Pod goes straight from `mmc0(part 0) is current device` to `Booting on boot_a ...` and ignores every key. There is no known way past this yet ([free-sleep#66](https://github.com/throwaway31265/free-sleep/issues/66)). **Do not hold the hub's button during power-on to try to get in.** U-Boot checks it (`is_i2c_button_pressed: FR button`) and, if it's held, boots the factory-reset image, which reformats both slots and the `persist` partition.
+
+</Callout>
 
 ## 6. Boot a temporary administrator shell
 
